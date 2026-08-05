@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chase
 
-## Getting Started
+Chase is a demo of an AI-assisted accounts-receivable follow-up workflow: an
+agent triages overdue invoices, drafts personalised chasing emails with
+escalating tone (friendly → firm → final), and queues every draft behind a
+human approval gate with a full audit log. An eval-results panel shows how
+the agent's drafting performs against a small accuracy/tone/guardrail suite.
 
-First, run the development server:
+**This is an independent portfolio project by Sean O'Reilly. It is not
+affiliated with, endorsed by, or built using non-public Xero material.** The
+UI borrows a Xero-inspired colour palette (blue, navy, generous rounding,
+clean/friendly aesthetic) purely to give the demo a plausible AR-software
+context — it doesn't talk to a real Xero organisation. All data is
+Australian small-business fixtures, and currency throughout is AUD.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Why this exists
+
+Autonomous agents that touch customer communication and money need
+guardrails, not just capability. Chase demonstrates a small set of patterns
+for building that kind of agentic workflow responsibly:
+
+- **Human-in-the-loop approval** — the agent never sends an email on its
+  own; every draft is queued for a human to approve, edit, or reject.
+- **Guardrails** — risk flags (e.g. large invoice amounts, disputed
+  accounts) are surfaced on drafts so a human reviewer sees them before
+  approving.
+- **Auditability** — every agent and human action is recorded to an audit
+  log, so the workflow can be reconstructed after the fact.
+- **Evals** — a small eval harness scores the agent's drafting behaviour
+  against known cases, so quality/regressions are measurable rather than
+  vibes-based.
+
+## Architecture
+
+```
+DataProvider (seeded demo data today; a XeroApiProvider could
+implement the same interface against the real Xero Accounting
+API later)
+        │
+        ▼
+  Agent API route (Claude-powered drafting, "demo" or "live" mode)
+        │
+        ▼
+  Approval UI (dashboard → draft review → approve/edit/reject)
+        │
+        ▼
+  Audit log (every agent + human action)
+
+Eval harness (`npm run evals`) exercises the same agent logic
+offline against fixed cases and writes a scored results file.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `src/lib/types.ts` — shared types for debtors, invoices, chase drafts,
+  audit events, and eval results.
+- `src/lib/data/provider.ts` / `src/lib/data/seed.ts` — the `DataProvider`
+  interface and its seeded implementation (8 debtors, 12 overdue invoices).
+- `src/app` — Next.js App Router UI.
+- `evals/` — the eval harness (`npm run evals`).
+- `e2e/` — Playwright end-to-end specs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quickstart
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+cp .env.example .env.local   # add your ANTHROPIC_API_KEY to run in "live" mode
+npm run dev                  # http://localhost:3000
+```
 
-## Learn More
+Other useful commands:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run test       # unit tests (Vitest)
+npm run test:watch # unit tests in watch mode
+npm run test:e2e   # end-to-end tests (Playwright)
+npm run evals      # run the agent eval suite
+npm run build      # production build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+By default the app runs in `demo` mode (`NEXT_PUBLIC_DEFAULT_MODE=demo`),
+which uses seeded data and doesn't require an API key. Set
+`ANTHROPIC_API_KEY` to exercise live agent drafting.

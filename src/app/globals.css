@@ -3,11 +3,19 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Xero-inspired palette. Independent portfolio demo, not affiliated with Xero. */
+  --color-xero-blue: #13b5ea;
+  --color-xero-navy: #0e1b2c;
+  --color-xero-blue-tint: #eaf9fd;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-xero-blue: var(--color-xero-blue);
+  --color-xero-navy: var(--color-xero-navy);
+  --color-xero-blue-tint: var(--color-xero-blue-tint);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
