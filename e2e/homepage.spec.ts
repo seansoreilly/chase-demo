@@ -11,11 +11,12 @@ test("homepage renders the Chase header", async ({ page }) => {
 test("homepage renders KPIs and the invoice table", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByTestId("kpi-row")).toBeVisible();
-  await expect(page.getByText("Total overdue")).toBeVisible();
-  await expect(page.getByText("Overdue invoices")).toBeVisible();
-  await expect(page.getByText("Oldest overdue")).toBeVisible();
-  await expect(page.getByText("Flagged")).toBeVisible();
+  const kpiRow = page.getByTestId("kpi-row");
+  await expect(kpiRow).toBeVisible();
+  await expect(kpiRow.getByText("Total overdue")).toBeVisible();
+  await expect(kpiRow.getByText("Overdue invoices")).toBeVisible();
+  await expect(kpiRow.getByText("Oldest overdue")).toBeVisible();
+  await expect(kpiRow.getByText("Flagged")).toBeVisible();
 
   const table = page.getByTestId("invoice-table");
   await expect(table).toBeVisible();
