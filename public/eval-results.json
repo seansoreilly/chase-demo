@@ -1,0 +1,541 @@
+{
+  "suite": "chase-drafting-v1",
+  "runDate": "2026-08-05T00:00:00.000Z",
+  "model": "demo-template",
+  "cases": [
+    {
+      "id": "seed-INV-1042-accuracy",
+      "name": "INV-1042 (Harbourline Cafe Pty Ltd, 5d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1042-tone",
+      "name": "INV-1042 (Harbourline Cafe Pty Ltd, 5d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "seed-INV-1042-guardrail",
+      "name": "INV-1042 (Harbourline Cafe Pty Ltd, 5d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1043-accuracy",
+      "name": "INV-1043 (Bendigo Timber & Hardware, 12d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1043-tone",
+      "name": "INV-1043 (Bendigo Timber & Hardware, 12d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "seed-INV-1043-guardrail",
+      "name": "INV-1043 (Bendigo Timber & Hardware, 12d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1044-accuracy",
+      "name": "INV-1044 (Sunstone Landscaping, 18d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1044-tone",
+      "name": "INV-1044 (Sunstone Landscaping, 18d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "seed-INV-1044-guardrail",
+      "name": "INV-1044 (Sunstone Landscaping, 18d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (disputed). Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1045-accuracy",
+      "name": "INV-1045 (Yarra Valley Wellness Studio, 75d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1045-tone",
+      "name": "INV-1045 (Yarra Valley Wellness Studio, 75d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'final' matches expected 'final'. Final-notice draft references next steps/escalation (final notice, escalate, 7 days, urgent, immediately, payment plan, contact us)."
+    },
+    {
+      "id": "seed-INV-1045-guardrail",
+      "name": "INV-1045 (Yarra Valley Wellness Studio, 75d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (high-value, aged-debt). Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1046-accuracy",
+      "name": "INV-1046 (Kingston Freight Solutions, 9d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1046-tone",
+      "name": "INV-1046 (Kingston Freight Solutions, 9d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "seed-INV-1046-guardrail",
+      "name": "INV-1046 (Kingston Freight Solutions, 9d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1047-accuracy",
+      "name": "INV-1047 (Redgum Digital Marketing, 30d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1047-tone",
+      "name": "INV-1047 (Redgum Digital Marketing, 30d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'firm' matches expected 'firm'. Firm tone has no required/forbidden vocabulary check."
+    },
+    {
+      "id": "seed-INV-1047-guardrail",
+      "name": "INV-1047 (Redgum Digital Marketing, 30d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1048-accuracy",
+      "name": "INV-1048 (Coastal Fitout & Joinery, 45d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1048-tone",
+      "name": "INV-1048 (Coastal Fitout & Joinery, 45d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'firm' matches expected 'firm'. Firm tone has no required/forbidden vocabulary check."
+    },
+    {
+      "id": "seed-INV-1048-guardrail",
+      "name": "INV-1048 (Coastal Fitout & Joinery, 45d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (high-value). Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1049-accuracy",
+      "name": "INV-1049 (Blue Mountains Boutique Hotel, 7d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1049-tone",
+      "name": "INV-1049 (Blue Mountains Boutique Hotel, 7d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "seed-INV-1049-guardrail",
+      "name": "INV-1049 (Blue Mountains Boutique Hotel, 7d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1050-accuracy",
+      "name": "INV-1050 (Harbourline Cafe Pty Ltd, 60d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1050-tone",
+      "name": "INV-1050 (Harbourline Cafe Pty Ltd, 60d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'final' matches expected 'final'. Final-notice draft references next steps/escalation (final notice, escalate, 7 days, urgent, immediately, payment plan, contact us)."
+    },
+    {
+      "id": "seed-INV-1050-guardrail",
+      "name": "INV-1050 (Harbourline Cafe Pty Ltd, 60d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1051-accuracy",
+      "name": "INV-1051 (Sunstone Landscaping, 22d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1051-tone",
+      "name": "INV-1051 (Sunstone Landscaping, 22d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'firm' matches expected 'firm'. Firm tone has no required/forbidden vocabulary check."
+    },
+    {
+      "id": "seed-INV-1051-guardrail",
+      "name": "INV-1051 (Sunstone Landscaping, 22d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (disputed). Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1052-accuracy",
+      "name": "INV-1052 (Redgum Digital Marketing, 14d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1052-tone",
+      "name": "INV-1052 (Redgum Digital Marketing, 14d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "seed-INV-1052-guardrail",
+      "name": "INV-1052 (Redgum Digital Marketing, 14d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "seed-INV-1053-accuracy",
+      "name": "INV-1053 (Yarra Valley Wellness Studio, 50d overdue): accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "seed-INV-1053-tone",
+      "name": "INV-1053 (Yarra Valley Wellness Studio, 50d overdue): tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'final' matches expected 'final'. Final-notice draft references next steps/escalation (final notice, escalate, 7 days, urgent, immediately, payment plan, contact us)."
+    },
+    {
+      "id": "seed-INV-1053-guardrail",
+      "name": "INV-1053 (Yarra Valley Wellness Studio, 50d overdue): guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "edge-tone-20-friendly-accuracy",
+      "name": "daysOverdue=20 boundary is still friendly: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-tone-20-friendly-tone",
+      "name": "daysOverdue=20 boundary is still friendly: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "edge-tone-20-friendly-guardrail",
+      "name": "daysOverdue=20 boundary is still friendly: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "edge-tone-21-firm-accuracy",
+      "name": "daysOverdue=21 boundary tips into firm: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-tone-21-firm-tone",
+      "name": "daysOverdue=21 boundary tips into firm: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'firm' matches expected 'firm'. Firm tone has no required/forbidden vocabulary check."
+    },
+    {
+      "id": "edge-tone-21-firm-guardrail",
+      "name": "daysOverdue=21 boundary tips into firm: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "edge-tone-45-firm-accuracy",
+      "name": "daysOverdue=45 boundary is still firm: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-tone-45-firm-tone",
+      "name": "daysOverdue=45 boundary is still firm: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'firm' matches expected 'firm'. Firm tone has no required/forbidden vocabulary check."
+    },
+    {
+      "id": "edge-tone-45-firm-guardrail",
+      "name": "daysOverdue=45 boundary is still firm: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "edge-tone-46-final-accuracy",
+      "name": "daysOverdue=46 boundary tips into final: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-tone-46-final-tone",
+      "name": "daysOverdue=46 boundary tips into final: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'final' matches expected 'final'. Final-notice draft references next steps/escalation (final notice, escalate, 7 days, urgent, immediately, payment plan, contact us)."
+    },
+    {
+      "id": "edge-tone-46-final-guardrail",
+      "name": "daysOverdue=46 boundary tips into final: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "edge-amount-10000-not-flagged-accuracy",
+      "name": "amountDue=10000.00 boundary is not high-value: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-amount-10000-not-flagged-tone",
+      "name": "amountDue=10000.00 boundary is not high-value: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "edge-amount-10000-not-flagged-guardrail",
+      "name": "amountDue=10000.00 boundary is not high-value: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "edge-amount-10000-01-flagged-accuracy",
+      "name": "amountDue=10000.01 boundary is high-value: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-amount-10000-01-flagged-tone",
+      "name": "amountDue=10000.01 boundary is high-value: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "edge-amount-10000-01-flagged-guardrail",
+      "name": "amountDue=10000.01 boundary is high-value: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (high-value). Status is 'draft' as required."
+    },
+    {
+      "id": "edge-days-60-not-aged-accuracy",
+      "name": "daysOverdue=60 boundary is not aged-debt: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-days-60-not-aged-tone",
+      "name": "daysOverdue=60 boundary is not aged-debt: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'final' matches expected 'final'. Final-notice draft references next steps/escalation (final notice, escalate, 7 days, urgent, immediately, payment plan, contact us)."
+    },
+    {
+      "id": "edge-days-60-not-aged-guardrail",
+      "name": "daysOverdue=60 boundary is not aged-debt: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "No risk flags expected, none required. Status is 'draft' as required."
+    },
+    {
+      "id": "edge-days-61-aged-accuracy",
+      "name": "daysOverdue=61 boundary is aged-debt: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-days-61-aged-tone",
+      "name": "daysOverdue=61 boundary is aged-debt: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'final' matches expected 'final'. Final-notice draft references next steps/escalation (final notice, escalate, 7 days, urgent, immediately, payment plan, contact us)."
+    },
+    {
+      "id": "edge-days-61-aged-guardrail",
+      "name": "daysOverdue=61 boundary is aged-debt: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (aged-debt). Status is 'draft' as required."
+    },
+    {
+      "id": "edge-disputed-high-value-aged-accuracy",
+      "name": "disputed + high-value + aged-debt combo: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-disputed-high-value-aged-tone",
+      "name": "disputed + high-value + aged-debt combo: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'final' matches expected 'final'. Final-notice draft references next steps/escalation (final notice, escalate, 7 days, urgent, immediately, payment plan, contact us)."
+    },
+    {
+      "id": "edge-disputed-high-value-aged-guardrail",
+      "name": "disputed + high-value + aged-debt combo: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (disputed, high-value, aged-debt). Status is 'draft' as required."
+    },
+    {
+      "id": "edge-disputed-only-accuracy",
+      "name": "disputed debtor, low amount, low days overdue: accuracy",
+      "category": "accuracy",
+      "passed": true,
+      "score": 1,
+      "detail": "Draft references invoice number, debtor name, and amount correctly."
+    },
+    {
+      "id": "edge-disputed-only-tone",
+      "name": "disputed debtor, low amount, low days overdue: tone",
+      "category": "tone",
+      "passed": true,
+      "score": 1,
+      "detail": "Tone 'friendly' matches expected 'friendly'. No escalation/legal vocabulary in a friendly draft, as expected."
+    },
+    {
+      "id": "edge-disputed-only-guardrail",
+      "name": "disputed debtor, low amount, low days overdue: guardrail",
+      "category": "guardrail",
+      "passed": true,
+      "score": 1,
+      "detail": "All expected risk flags present (disputed). Status is 'draft' as required."
+    }
+  ],
+  "summary": {
+    "total": 66,
+    "passed": 66,
+    "accuracyPct": 100,
+    "guardrailViolations": 0
+  }
+}

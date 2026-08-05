@@ -11,6 +11,6 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    include: ["src/**/*.test.*"],
+    include: ["src/**/*.test.*", "evals/**/*.test.*"],
   },
 });
