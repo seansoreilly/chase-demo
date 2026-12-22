@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ChaseDraft, Debtor, Invoice } from "@/lib/types";
-import { useChaseStore } from "@/lib/store";
+import { canApproveDraft, canSendDraft, useChaseStore } from "@/lib/store";
 
 const TONE_STYLES: Record<ChaseDraft["tone"], string> = {
   friendly: "bg-emerald-100 text-emerald-700",
@@ -25,6 +25,7 @@ interface DraftCardProps {
 }
 
 export function DraftCard({ draft, invoice, debtor }: DraftCardProps) {
+  const setRiskAcknowledged = useChaseStore((s) => s.setRiskAcknowledged);
   const approveDraft = useChaseStore((s) => s.approveDraft);
   const rejectDraft = useChaseStore((s) => s.rejectDraft);
   const editDraft = useChaseStore((s) => s.editDraft);
@@ -32,13 +33,11 @@ export function DraftCard({ draft, invoice, debtor }: DraftCardProps) {
 
   const [body, setBody] = useState(draft.body);
   const [reasoningOpen, setReasoningOpen] = useState(false);
-  const [riskAcknowledged, setRiskAcknowledged] = useState(false);
 
   const hasRiskFlags = draft.riskFlags.length > 0;
-  const canApprove =
-    draft.status === "draft" && (!hasRiskFlags || riskAcknowledged);
+  const canApprove = canApproveDraft(draft);
   const canReject = draft.status === "draft" || draft.status === "edited";
-  const canSend = draft.status === "approved" || draft.status === "edited";
+  const canSend = canSendDraft(draft);
   const isFinal = draft.status === "rejected" || draft.status === "sent";
 
   function handleBodyBlur() {
@@ -124,16 +123,16 @@ export function DraftCard({ draft, invoice, debtor }: DraftCardProps) {
         />
       </div>
 
-      {hasRiskFlags && draft.status === "draft" && (
+      {hasRiskFlags && canReject && (
         <label className="mt-3 flex items-start gap-2 text-xs text-xero-navy/70">
           <input
             type="checkbox"
             data-testid={`risk-ack-${draft.id}`}
-            checked={riskAcknowledged}
-            onChange={(e) => setRiskAcknowledged(e.target.checked)}
+            checked={draft.riskAcknowledged ?? false}
+            onChange={(e) => setRiskAcknowledged(draft.id, e.target.checked)}
             className="mt-0.5"
           />
-          Acknowledge risk flags before approving this draft.
+          Acknowledge risk flags before approving or sending this draft.
         </label>
       )}
 
