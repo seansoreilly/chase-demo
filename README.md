@@ -9,12 +9,12 @@ touch customer email and money with a human in control.
   queue for a person to approve, edit or reject it. Sending is simulated.
 - **What is technically interesting:** tone and risk flags are decided in
   code, not by the model. A draft with a risk flag cannot be approved until
-  the reviewer ticks an acknowledgement. Every agent and human action goes to
-  an audit log. A 22-case eval suite (66 checks) scores the drafting logic.
+  the reviewer ticks an acknowledgement. Agent runs and every approve, edit,
+  reject and send go to an audit log. A 22-case eval suite (66 checks) scores the drafting logic.
 - **Try it:** `npm install && npm run dev`, open http://localhost:3000 and
   press "Run agent". Demo mode needs no API key.
 
-![Dashboard with overdue totals, an invoice table with risk flags, and the agent controls](docs/images/dashboard.png)
+![Dashboard with overdue totals, and an invoice table with risk flags](docs/images/dashboard.png)
 
 ![A draft for a final-notice invoice with two risk flags, agent reasoning, an editable email body and Approve, Reject and Send buttons](docs/images/approval.png)
 
@@ -41,8 +41,9 @@ for building that kind of agentic workflow responsibly:
   also set in code: up to 20 days is friendly, up to 45 is firm, more is
   final. Flagged drafts need an acknowledgement before the Approve button
   works.
-- **Auditability**: every agent and human action is recorded to an audit
-  log, so the workflow can be reconstructed after the fact.
+- **Auditability**: agent runs, guardrail flags and each approve, edit, reject
+  and send are recorded to an audit log. It records that an edit happened, not
+  the text that changed.
 - **Evals**: a small eval harness scores the agent's drafting behaviour
   against known cases, so quality/regressions are measurable rather than
   vibes-based.
@@ -101,16 +102,19 @@ does not run the Playwright specs.
 
 By default the app runs in `demo` mode (`NEXT_PUBLIC_DEFAULT_MODE=demo`),
 which uses seeded data and doesn't require an API key. Set
-`ANTHROPIC_API_KEY` to exercise live agent drafting.
+`ANTHROPIC_API_KEY` and pick "Live" in the agent controls to exercise live
+agent drafting.
 
 ## Known limits
 
 - Demo mode uses fixed templates, not a model. The 100% eval score in the
   panel is the template output scored against rules written for it, so it
   shows the harness works, not that a model drafts well.
-- Live mode (`claude-sonnet-5` through the Anthropic SDK) is not covered by
-  tests or by the committed eval results. If a live call fails, the run
-  falls back to the demo templates and logs that in the audit log.
+- The risk acknowledgement gates only the Approve button. Editing a flagged
+  draft marks it "edited", which enables Send without the acknowledgement.
+- Live mode (`claude-sonnet-5` through the Anthropic SDK) is unit tested with
+  a mocked SDK only, and the committed eval results do not cover it. If a live
+  call fails, the run falls back to the demo templates and logs that in the audit log.
 - The tone check in the evals is a keyword heuristic, not a judge of prose.
 - There is no Xero integration. Data is 8 fixed debtors and 12 invoices.
 - No emails are sent, and there is no login or server-side storage. State
