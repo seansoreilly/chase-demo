@@ -19,6 +19,21 @@ function makeAuditEvent(action: string, detail: string): AuditEvent {
   };
 }
 
+function risksCleared(draft: ChaseDraft): boolean {
+  return draft.riskFlags.length === 0 || draft.riskAcknowledged === true;
+}
+
+export function canApproveDraft(draft: ChaseDraft): boolean {
+  return draft.status === "draft" && risksCleared(draft);
+}
+
+export function canSendDraft(draft: ChaseDraft): boolean {
+  return (
+    draft.status === "approved" ||
+    (draft.status === "edited" && risksCleared(draft))
+  );
+}
+
 interface ChaseState {
   debtors: Debtor[];
   invoices: Invoice[];
@@ -31,6 +46,7 @@ interface ChaseState {
 
   setMode: (mode: AgentMode) => void;
   runAgent: () => Promise<void>;
+  setRiskAcknowledged: (draftId: string, acknowledged: boolean) => void;
   approveDraft: (draftId: string) => void;
   rejectDraft: (draftId: string) => void;
   editDraft: (draftId: string, body: string) => void;
@@ -83,8 +99,19 @@ export const useChaseStore = create<ChaseState>()(
         }
       },
 
+      setRiskAcknowledged: (draftId, acknowledged) => {
+        set((state) => ({
+          drafts: state.drafts.map((d) =>
+            d.id === draftId ? { ...d, riskAcknowledged: acknowledged } : d,
+          ),
+        }));
+      },
+
       approveDraft: (draftId) => {
         const draft = get().drafts.find((d) => d.id === draftId);
+        if (!draft || !canApproveDraft(draft)) {
+          return;
+        }
         set((state) => ({
           drafts: state.drafts.map((d) =>
             d.id === draftId ? { ...d, status: "approved" } : d,
@@ -92,9 +119,7 @@ export const useChaseStore = create<ChaseState>()(
           auditEvents: [
             makeAuditEvent(
               "Draft approved",
-              draft
-                ? `Approved ${draft.tone} chase for invoice tied to debtor ${draft.debtorId}.`
-                : `Approved draft ${draftId}.`,
+              `Approved ${draft.tone} chase for invoice tied to debtor ${draft.debtorId}.`,
             ),
             ...state.auditEvents,
           ],
@@ -122,7 +147,9 @@ export const useChaseStore = create<ChaseState>()(
       editDraft: (draftId, body) => {
         set((state) => ({
           drafts: state.drafts.map((d) =>
-            d.id === draftId ? { ...d, body, status: "edited" } : d,
+            d.id === draftId
+              ? { ...d, body, status: "edited", riskAcknowledged: false }
+              : d,
           ),
           auditEvents: [
             makeAuditEvent("Draft edited", `Edited email body for draft ${draftId}.`),
@@ -133,7 +160,7 @@ export const useChaseStore = create<ChaseState>()(
 
       simulateSend: (draftId) => {
         const draft = get().drafts.find((d) => d.id === draftId);
-        if (!draft || (draft.status !== "approved" && draft.status !== "edited")) {
+        if (!draft || !canSendDraft(draft)) {
           return;
         }
         set((state) => ({

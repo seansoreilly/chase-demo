@@ -8,7 +8,7 @@ touch customer email and money with a human in control.
   with a tone that escalates (friendly, firm, final). Every draft waits in a
   queue for a person to approve, edit or reject it. Sending is simulated.
 - **What is technically interesting:** tone and risk flags are decided in
-  code, not by the model. A draft with a risk flag cannot be approved until
+  code, not by the model. A draft with a risk flag cannot be approved or sent until
   the reviewer ticks an acknowledgement. Agent runs and every approve, edit,
   reject and send go to an audit log. A 22-case eval suite (66 checks) scores the drafting logic.
 - **Try it:** `npm install && npm run dev`, open http://localhost:3000 and
@@ -39,8 +39,8 @@ for building that kind of agentic workflow responsibly:
   (`src/lib/agent/policy.ts`), never by the model: amount over $10,000,
   debtor notes mentioning a dispute, or more than 60 days overdue. Tone is
   also set in code: up to 20 days is friendly, up to 45 is firm, more is
-  final. Flagged drafts need an acknowledgement before the Approve button
-  works.
+  final. Flagged drafts need an acknowledgement before they can be approved
+  or sent, and editing the text clears it.
 - **Auditability**: agent runs, guardrail flags and each approve, edit, reject
   and send are recorded to an audit log. It records that an edit happened, not
   the text that changed.
@@ -110,8 +110,6 @@ agent drafting.
 - Demo mode uses fixed templates, not a model. The 100% eval score in the
   panel is the template output scored against rules written for it, so it
   shows the harness works, not that a model drafts well.
-- The risk acknowledgement gates only the Approve button. Editing a flagged
-  draft marks it "edited", which enables Send without the acknowledgement.
 - Live mode (`claude-sonnet-5` through the Anthropic SDK) is unit tested with
   a mocked SDK only, and the committed eval results do not cover it. If a live
   call fails, the run falls back to the demo templates and logs that in the audit log.

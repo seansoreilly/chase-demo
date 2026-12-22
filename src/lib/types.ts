@@ -33,6 +33,8 @@ export interface ChaseDraft {
   reasoning: string;
   riskFlags: string[];
   status: DraftStatus;
+  /** Set by the reviewer. Cleared whenever the body is edited. */
+  riskAcknowledged?: boolean;
 }
 
 export interface AuditEvent {

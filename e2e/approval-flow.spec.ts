@@ -90,6 +90,29 @@ test("a flagged draft requires risk acknowledgement before approval", async ({
   );
 });
 
+test("editing a flagged draft does not bypass the risk acknowledgement", async ({
+  page,
+}) => {
+  await runAgentInDemoMode(page);
+
+  const ack = page.locator('[data-testid^="risk-ack-"]').first();
+  const draftId = (await ack.getAttribute("data-testid"))?.replace(
+    "risk-ack-",
+    "",
+  );
+  const sendButton = page.getByTestId(`send-${draftId}`);
+
+  await page.getByTestId(`draft-body-${draftId}`).fill("Edited body");
+  await page.getByTestId(`draft-body-${draftId}`).blur();
+  await expect(page.getByTestId(`draft-status-${draftId}`)).toHaveText(
+    "edited",
+  );
+  await expect(sendButton).toBeDisabled();
+
+  await page.getByTestId(`risk-ack-${draftId}`).check();
+  await expect(sendButton).toBeEnabled();
+});
+
 test("reset restores the pristine demo state", async ({ page }) => {
   await runAgentInDemoMode(page);
 
